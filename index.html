@@ -332,7 +332,7 @@
                     <div class="absolute inset-0 bg-radial from-white/[0.08] via-white/[0.01] to-transparent rounded-full blur-3xl scale-95 pointer-events-none"></div>
                     
                     <!-- Clean Defringed Neural Cutout with smooth bottom dissolve -->
-                    <img src="profile_cutout.webp" alt="Shivamshu Roy" 
+                    <img id="hero-portrait-img" src="profile_cutout.webp" alt="Shivamshu Roy" 
                          class="w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.03] select-none pointer-events-none"
                          style="mask-image: linear-gradient(to bottom, black 52%, transparent 97%); -webkit-mask-image: linear-gradient(to bottom, black 52%, transparent 97%);" />
                 </div>
@@ -1288,6 +1288,7 @@
             window.dismissIntro = function() {
                 if (dismissed) return;
                 dismissed = true;
+                window.dispatchEvent(new CustomEvent('intro:dismissed'));
                 curtain.classList.add('shutter-curtain');
                 setTimeout(() => {
                     curtain.style.display = 'none';
@@ -1853,5 +1854,6 @@ As an AI assistant, please provide:
 
         </div>
     </div>
+    <script src="glyph-portrait.js" defer></script>
 </body>
 </html>
